@@ -1,1 +1,82 @@
-<section class="itinerario"><h1 class="itinerario__titulo">Itinerario</h1></section>
+<div class="itinerario">
+  <section class="itinerario__introduccion" aria-labelledby="titulo-itinerario">
+    <p class="itinerario__edicion">Programa oficial</p>
+    <h1 class="itinerario__titulo" id="titulo-itinerario">Itinerario del rally</h1>
+    <p class="itinerario__texto">
+      Consulta los horarios y los lugares principales de la jornada.
+    </p>
+
+    <div class="itinerario__resumen" aria-live="polite">
+      <article class="itinerario__dato">
+        <h2 class="itinerario__dato-titulo">Etapas</h2>
+        <p class="itinerario__dato-valor">{{ totalEtapas() }}</p>
+      </article>
+      <article class="itinerario__dato">
+        <h2 class="itinerario__dato-titulo">Distancia total</h2>
+        <p class="itinerario__dato-valor">{{ kmTotales() }} km</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="itinerario__seccion" aria-labelledby="titulo-cronograma">
+    <h2 class="itinerario__subtitulo" id="titulo-cronograma">Cronograma de la jornada</h2>
+
+    @if (etapas().length === 0) {
+      <p class="itinerario__mensaje">Cargando el programa...</p>
+    } @else {
+      <ol class="itinerario__cronograma">
+        @for (etapa of etapas(); track etapa.id; let esPar = $even) {
+          <li
+            class="itinerario__etapa"
+            [class.itinerario__etapa--derecha]="esPar"
+          >
+            <span
+              class="itinerario__marcador"
+              [class.itinerario__marcador--derecha]="esPar"
+              aria-hidden="true"
+            >
+              {{ etapa.id }}
+            </span>
+            <article class="itinerario__contenido">
+              <time class="itinerario__hora" [attr.datetime]="etapa.hora">
+                {{ etapa.hora }} h
+              </time>
+              <h3 class="itinerario__etapa-titulo">{{ etapa.titulo }}</h3>
+              <p class="itinerario__lugar">{{ etapa.lugar }}</p>
+              <p class="itinerario__descripcion">{{ etapa.descripcion }}</p>
+            </article>
+          </li>
+        }
+      </ol>
+    }
+  </section>
+
+  <section class="itinerario__seccion" aria-labelledby="titulo-mapa">
+    <h2 class="itinerario__subtitulo" id="titulo-mapa">Mapa de las etapas</h2>
+
+    <div class="itinerario__ruta">
+      <iframe
+        class="itinerario__mapa"
+        title="Mapa de las etapas entre Torrelaguna, Canencia y Miraflores de la Sierra"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=-3.85%2C40.75%2C-3.45%2C40.95&amp;layer=mapnik&amp;marker=40.82770%2C-3.53816"
+        loading="lazy"
+      ></iframe>
+
+      <div class="itinerario__leyenda">
+        <h3 class="itinerario__leyenda-titulo">Leyenda de etapas</h3>
+        <ol class="itinerario__leyenda-lista">
+          @for (etapa of etapas(); track etapa.id) {
+            <li class="itinerario__leyenda-etapa">
+              <strong class="itinerario__leyenda-nombre">
+                {{ etapa.lugar }}
+              </strong>
+              <span class="itinerario__leyenda-dato">
+                {{ etapa.distanciaKm }} km · {{ etapa.hora }} h
+              </span>
+            </li>
+          }
+        </ol>
+      </div>
+    </div>
+  </section>
+</div>

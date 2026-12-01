@@ -1,26 +1,75 @@
 <section class="catalogo">
   <h1 class="catalogo__titulo">Catálogo de vehículos</h1>
 
-  @if (vehiculos().length === 0) {
+  <div class="catalogo__filtros">
+    <div class="catalogo__campo">
+      <label class="catalogo__label" for="busqueda-catalogo">Buscar por marca o modelo</label>
+      <input
+        #busqueda
+        class="catalogo__control"
+        id="busqueda-catalogo"
+        type="search"
+        [value]="texto()"
+        (input)="texto.set(busqueda.value)"
+      />
+    </div>
+
+    <div class="catalogo__campo">
+      <label class="catalogo__label" for="categoria-catalogo">Categoría</label>
+      <select
+        #selectorCategoria
+        class="catalogo__control"
+        id="categoria-catalogo"
+        [value]="categoria()"
+        (change)="categoria.set(selectorCategoria.value)"
+      >
+        <option value="todas">Todas</option>
+        <option value="Pre-guerra">Pre-guerra</option>
+        <option value="Clásico">Clásico</option>
+        <option value="Sport">Sport</option>
+        <option value="Descapotable">Descapotable</option>
+      </select>
+    </div>
+
+    <div class="catalogo__campo">
+      <label class="catalogo__label" for="decada-catalogo">Década</label>
+      <select
+        #selectorDecada
+        class="catalogo__control"
+        id="decada-catalogo"
+        [value]="decada()"
+        (change)="decada.set(selectorDecada.value)"
+      >
+        <option value="todas">Todas</option>
+        <option value="1920">Años 20</option>
+        <option value="1930">Años 30</option>
+        <option value="1950">Años 50</option>
+        <option value="1960">Años 60</option>
+      </select>
+    </div>
+
+    <button class="catalogo__limpiar" type="button" (click)="limpiarFiltros()">
+      Limpiar filtros
+    </button>
+  </div>
+
+  @if (total() === 0) {
     <p class="catalogo__mensaje">Cargando vehículos...</p>
   } @else {
-    <p class="catalogo__total">Vehículos participantes: {{ vehiculos().length }}</p>
+    <p class="catalogo__total" aria-live="polite">
+      {{ visibles().length }} de {{ total() }} vehículos
+    </p>
 
-    <div class="catalogo__rejilla">
-      @for (vehiculo of vehiculos(); track vehiculo.id) {
-        <article class="catalogo__tarjeta">
-          <img class="catalogo__imagen" [src]="vehiculo.imagen" [alt]="vehiculo.alt" />
-
-          <div class="catalogo__contenido">
-            <h2 class="catalogo__nombre">{{ vehiculo.marca }} {{ vehiculo.modelo }}</h2>
-            <p class="catalogo__dato">Año: {{ vehiculo.anio }}</p>
-            <p class="catalogo__dato">Categoría: {{ vehiculo.categoria }}</p>
-            <p class="catalogo__dato">Potencia: {{ vehiculo.potenciaCv }} CV</p>
-            <p class="catalogo__descripcion">{{ vehiculo.descripcion }}</p>
-            <p class="catalogo__historial">{{ vehiculo.historial }}</p>
-          </div>
-        </article>
-      }
-    </div>
+    @if (visibles().length === 0) {
+      <p class="catalogo__mensaje">No hay resultados para los filtros seleccionados.</p>
+    } @else {
+      <div class="catalogo__rejilla">
+        @for (vehiculo of visibles(); track vehiculo.id) {
+          <article class="catalogo__elemento">
+            <app-tarjeta-vehiculo [vehiculo]="vehiculo" />
+          </article>
+        }
+      </div>
+    }
   }
 </section>

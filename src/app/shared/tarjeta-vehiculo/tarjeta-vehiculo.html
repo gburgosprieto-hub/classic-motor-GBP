@@ -1,0 +1,19 @@
+<div class="tarjeta-vehiculo">
+  <img
+    class="tarjeta-vehiculo__imagen"
+    [src]="vehiculo().imagen"
+    [alt]="vehiculo().alt"
+  />
+
+  <div class="tarjeta-vehiculo__contenido">
+    <h2 class="tarjeta-vehiculo__titulo">
+      {{ vehiculo().marca }} {{ vehiculo().modelo }}
+    </h2>
+    <p class="tarjeta-vehiculo__dato">Año: {{ vehiculo().anio }}</p>
+    <p class="tarjeta-vehiculo__dato">Categoría: {{ vehiculo().categoria }}</p>
+    <p class="tarjeta-vehiculo__dato">Potencia: {{ vehiculo().potenciaCv }} CV</p>
+    <a class="tarjeta-vehiculo__enlace" [routerLink]="['/catalogo', vehiculo().id]">
+      Ver ficha técnica
+    </a>
+  </div>
+</div>

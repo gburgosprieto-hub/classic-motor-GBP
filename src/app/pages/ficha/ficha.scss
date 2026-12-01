@@ -1,0 +1,63 @@
+@use '../../../styles/variables' as v;
+@use '../../../styles/mixins' as m;
+
+.ficha {
+  padding: v.$sp-4;
+
+  @include m.desde-movil {
+    padding: v.$sp-5;
+  }
+
+  @include m.desde-tablet {
+    padding: v.$sp-8;
+  }
+}
+
+.ficha__contenido {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: v.$sp-6;
+
+  @include m.desde-tablet {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include m.desde-escritorio {
+    gap: v.$sp-8;
+  }
+}
+
+.ficha__imagen {
+  display: block;
+  width: 100%;
+  max-height: v.$alto-imagen-ficha;
+  border-radius: v.$radio-medio;
+  object-fit: cover;
+  box-shadow: v.$sombra-media;
+}
+
+.ficha__informacion {
+  padding: v.$sp-4;
+}
+
+.ficha__lista {
+  margin: v.$sp-6 0;
+}
+
+.ficha__dato {
+  padding: v.$sp-3 0;
+  border-bottom: v.$borde-fino solid v.$cromo;
+}
+
+.ficha__termino {
+  color: v.$verde-carreras;
+  font-weight: bold;
+}
+
+.ficha__valor {
+  margin: v.$sp-1 0 0;
+}
+
+.ficha__enlace {
+  font-weight: bold;
+}

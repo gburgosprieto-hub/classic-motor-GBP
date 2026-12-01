@@ -1,0 +1,35 @@
+@use '../../../styles/variables' as v;
+
+.tarjeta-vehiculo {
+  height: 100%;
+  overflow: hidden;
+  border-radius: v.$radio-medio;
+  background-color: v.$crema;
+  box-shadow: v.$sombra-media;
+}
+
+.tarjeta-vehiculo__imagen {
+  display: block;
+  width: 100%;
+  height: v.$alto-imagen-tarjeta;
+  object-fit: cover;
+}
+
+.tarjeta-vehiculo__contenido {
+  padding: v.$sp-5;
+}
+
+.tarjeta-vehiculo__titulo {
+  color: v.$verde-carreras;
+  font-size: v.$fs-xl;
+}
+
+.tarjeta-vehiculo__dato {
+  margin: v.$sp-1 0;
+}
+
+.tarjeta-vehiculo__enlace {
+  display: inline-block;
+  margin-top: v.$sp-4;
+  font-weight: bold;
+}

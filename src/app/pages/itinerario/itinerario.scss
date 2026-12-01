@@ -1,2 +1,212 @@
 @use '../../../styles/variables' as v;
-.itinerario { padding: v.$sp-4; }
+@use '../../../styles/mixins' as m;
+
+.itinerario {
+  padding: v.$sp-4;
+
+  @include m.desde-movil {
+    padding: v.$sp-6;
+  }
+
+  @include m.desde-tablet {
+    padding: v.$sp-8;
+  }
+
+  @include m.desde-escritorio {
+    max-width: v.$ancho-maximo;
+    margin: 0 auto;
+  }
+}
+
+.itinerario__introduccion,
+.itinerario__seccion {
+  margin-bottom: v.$sp-8;
+}
+
+.itinerario__edicion {
+  margin-bottom: v.$sp-2;
+  color: v.$burdeos;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.itinerario__titulo,
+.itinerario__subtitulo {
+  color: v.$verde-carreras;
+}
+
+.itinerario__titulo {
+  margin-bottom: v.$sp-3;
+  font-size: v.$fs-xxxl;
+}
+
+.itinerario__texto {
+  margin-bottom: v.$sp-6;
+}
+
+.itinerario__resumen {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: v.$sp-4;
+
+  @include m.desde-movil {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.itinerario__dato {
+  padding: v.$sp-5;
+  border-radius: v.$radio-medio;
+  background-color: v.$cromo;
+  text-align: center;
+}
+
+.itinerario__dato-titulo,
+.itinerario__dato-valor {
+  margin: 0;
+}
+
+.itinerario__dato-valor {
+  color: v.$burdeos;
+  font-size: v.$fs-xxl;
+  font-weight: bold;
+}
+
+.itinerario__cronograma {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &::before {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: v.$sp-4;
+    width: v.$borde-fino;
+    background-color: v.$cuero;
+    content: '';
+  }
+
+  @include m.desde-tablet {
+    &::before {
+      left: 50%;
+    }
+  }
+}
+
+.itinerario__etapa {
+  position: relative;
+  padding: 0 0 v.$sp-6 v.$sp-8;
+
+  @include m.desde-tablet {
+    width: 50%;
+    padding: 0 v.$sp-8 v.$sp-6 0;
+  }
+}
+
+.itinerario__etapa--derecha {
+  @include m.desde-tablet {
+    margin-left: 50%;
+    padding: 0 0 v.$sp-6 v.$sp-8;
+  }
+}
+
+.itinerario__marcador {
+  position: absolute;
+  top: 0;
+  left: v.$sp-1;
+  display: flex;
+  width: v.$sp-6;
+  height: v.$sp-6;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: v.$burdeos;
+  color: v.$crema;
+  font-weight: bold;
+
+  @include m.desde-tablet {
+    right: 0;
+    left: auto;
+    transform: translateX(50%);
+  }
+}
+
+.itinerario__marcador--derecha {
+  @include m.desde-tablet {
+    right: auto;
+    left: 0;
+    transform: translateX(-50%);
+  }
+}
+
+.itinerario__contenido {
+  padding: v.$sp-5;
+  border-radius: v.$radio-medio;
+  background-color: v.$crema;
+  box-shadow: v.$sombra-suave;
+}
+
+.itinerario__hora {
+  color: v.$burdeos;
+  font-size: v.$fs-lg;
+  font-weight: bold;
+}
+
+.itinerario__etapa-titulo {
+  margin: v.$sp-2 0;
+}
+
+.itinerario__lugar {
+  margin-bottom: v.$sp-2;
+  color: v.$verde-carreras;
+  font-weight: bold;
+}
+
+.itinerario__descripcion {
+  margin: 0;
+}
+
+.itinerario__ruta {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: v.$sp-6;
+
+  @include m.desde-tablet {
+    grid-template-columns: repeat(2, 1fr);
+    align-items: start;
+  }
+}
+
+.itinerario__mapa {
+  width: 100%;
+  height: v.$alto-mapa;
+  border: 0;
+  border-radius: v.$radio-medio;
+  box-shadow: v.$sombra-suave;
+}
+
+.itinerario__leyenda {
+  padding: v.$sp-5;
+  border-radius: v.$radio-medio;
+  background-color: v.$cromo;
+}
+
+.itinerario__leyenda-lista {
+  margin: 0;
+  padding-left: v.$sp-6;
+}
+
+.itinerario__leyenda-etapa {
+  margin-bottom: v.$sp-4;
+}
+
+.itinerario__leyenda-nombre,
+.itinerario__leyenda-dato {
+  display: block;
+}
+
+.itinerario__leyenda-dato {
+  color: v.$carbon;
+}

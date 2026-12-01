@@ -1,0 +1,38 @@
+<section class="ficha">
+  @if (vehiculo(); as vehiculo) {
+    <h1 class="ficha__titulo">{{ vehiculo.marca }} {{ vehiculo.modelo }}</h1>
+
+    <div class="ficha__contenido">
+      <img class="ficha__imagen" [src]="vehiculo.imagen" [alt]="vehiculo.alt" />
+
+      <div class="ficha__informacion">
+        <p class="ficha__descripcion">{{ vehiculo.descripcion }}</p>
+
+        <dl class="ficha__lista">
+          <div class="ficha__dato">
+            <dt class="ficha__termino">Año</dt>
+            <dd class="ficha__valor">{{ vehiculo.anio }}</dd>
+          </div>
+          <div class="ficha__dato">
+            <dt class="ficha__termino">Categoría</dt>
+            <dd class="ficha__valor">{{ vehiculo.categoria }}</dd>
+          </div>
+          <div class="ficha__dato">
+            <dt class="ficha__termino">Potencia</dt>
+            <dd class="ficha__valor">{{ vehiculo.potenciaCv }} CV</dd>
+          </div>
+          <div class="ficha__dato">
+            <dt class="ficha__termino">Historial</dt>
+            <dd class="ficha__valor">{{ vehiculo.historial }}</dd>
+          </div>
+        </dl>
+
+        <a class="ficha__enlace" routerLink="/catalogo">Volver al catálogo</a>
+      </div>
+    </div>
+  } @else {
+    <h1 class="ficha__titulo">Vehículo no encontrado</h1>
+    <p class="ficha__mensaje">No existe ningún vehículo con ese identificador.</p>
+    <a class="ficha__enlace" routerLink="/catalogo">Volver al catálogo</a>
+  }
+</section>

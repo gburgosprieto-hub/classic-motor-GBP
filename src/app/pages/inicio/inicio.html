@@ -1,3 +1,78 @@
-<section class="inicio">
-  <h1 class="inicio__titulo">Rally Classic Motor</h1>
+<section class="inicio__banner">
+  <div class="inicio__banner-contenido">
+    <p class="inicio__edicion">I Rally & Concentración Histórica</p>
+    <h1 class="inicio__titulo">Rally Classic Motor</h1>
+    <p class="inicio__detalle">
+      <time datetime="2027-04-18">18 de abril de 2027</time> · Plaza Mayor de Torrelaguna
+    </p>
+    <a class="inicio__boton" routerLink="/inscripcion">Inscríbete</a>
+  </div>
+
+  <img
+    class="inicio__banner-imagen"
+    src="img/bentley-4-5-litre.jpg"
+    alt="Bentley 4½ Litre de 1928 preparado para una concentración histórica"
+  />
+</section>
+
+<section class="inicio__seccion" aria-labelledby="titulo-datos">
+  <h2 class="inicio__subtitulo" id="titulo-datos">Datos del evento</h2>
+
+  <div class="inicio__datos">
+    <article class="inicio__dato">
+      <h3 class="inicio__dato-titulo">Fecha</h3>
+      <p class="inicio__dato-texto">18 de abril de 2027</p>
+    </article>
+    <article class="inicio__dato">
+      <h3 class="inicio__dato-titulo">Categorías</h3>
+      <p class="inicio__dato-texto">4 categorías históricas</p>
+    </article>
+    <article class="inicio__dato">
+      <h3 class="inicio__dato-titulo">Plazas</h3>
+      <p class="inicio__dato-texto">40 vehículos</p>
+    </article>
+  </div>
+</section>
+
+<section class="inicio__seccion" aria-labelledby="titulo-destacados">
+  <h2 class="inicio__subtitulo" id="titulo-destacados">Vehículos destacados</h2>
+
+  @if (destacados().length === 0) {
+    <p class="inicio__mensaje">Cargando vehículos destacados...</p>
+  } @else {
+    <div class="inicio__destacados">
+      @for (vehiculo of destacados(); track vehiculo.id) {
+        <article class="inicio__tarjeta">
+          <app-tarjeta-vehiculo [vehiculo]="vehiculo" />
+        </article>
+      }
+    </div>
+  }
+</section>
+
+<section class="inicio__seccion" aria-labelledby="titulo-localizacion">
+  <h2 class="inicio__subtitulo" id="titulo-localizacion">Dónde nos vemos</h2>
+
+  <div class="inicio__localizacion">
+    <iframe
+      class="inicio__mapa"
+      title="Mapa del punto de encuentro"
+      src="https://www.openstreetmap.org/export/embed.html?bbox=-3.54316%2C40.82470%2C-3.53316%2C40.83070&amp;layer=mapnik&amp;marker=40.82770%2C-3.53816"
+      loading="lazy"
+    ></iframe>
+
+    <div class="inicio__direccion">
+      <h3 class="inicio__direccion-titulo">Plaza Mayor de Torrelaguna</h3>
+      <p class="inicio__direccion-texto">Plaza Mayor, 1, 28180 Torrelaguna, Madrid</p>
+      <p class="inicio__direccion-texto">Concentración de participantes: 08:00 h</p>
+      <a
+        class="inicio__enlace"
+        href="https://www.openstreetmap.org/?mlat=40.82770&amp;mlon=-3.53816#map=17/40.82770/-3.53816"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Cómo llegar
+      </a>
+    </div>
+  </div>
 </section>
