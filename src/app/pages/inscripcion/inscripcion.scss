@@ -1,2 +1,159 @@
 @use '../../../styles/variables' as v;
-.inscripcion { padding: v.$sp-4; }
+@use '../../../styles/mixins' as m;
+
+.inscripcion {
+  padding: v.$sp-4;
+
+  @include m.desde-movil {
+    padding: v.$sp-6;
+  }
+
+  @include m.desde-tablet {
+    padding: v.$sp-8;
+  }
+
+  @include m.desde-escritorio {
+    max-width: v.$ancho-maximo;
+    margin: 0 auto;
+  }
+}
+
+.inscripcion__titulo {
+  margin-bottom: v.$sp-2;
+  color: v.$verde-carreras;
+  font-size: v.$fs-xxxl;
+}
+
+.inscripcion__introduccion {
+  margin-bottom: v.$sp-6;
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: v.$sp-6;
+}
+
+.formulario__grupo {
+  margin: 0;
+  padding: v.$sp-5;
+  border: v.$borde-fino solid v.$cromo;
+  border-radius: v.$radio-medio;
+}
+
+.formulario__leyenda {
+  padding: 0 v.$sp-2;
+  color: v.$verde-carreras;
+  font-family: v.$fuente-titulos;
+  font-size: v.$fs-xl;
+  font-weight: bold;
+}
+
+.formulario__rejilla {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: v.$sp-5;
+
+  @include m.desde-movil {
+    grid-template-columns: 1fr;
+  }
+
+  @include m.desde-tablet {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include m.desde-escritorio {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.formulario__campo {
+  display: flex;
+  flex-direction: column;
+  gap: v.$sp-2;
+}
+
+.formulario__etiqueta {
+  font-weight: bold;
+}
+
+.formulario__control {
+  width: 100%;
+  padding: v.$sp-3;
+  border: v.$borde-fino solid v.$cromo;
+  border-radius: v.$radio-pequeno;
+  background-color: v.$crema;
+  color: v.$carbon;
+  font-family: v.$fuente-texto;
+  font-size: v.$fs-base;
+}
+
+.formulario__campo--invalido {
+  color: v.$burdeos;
+}
+
+.formulario__campo--invalido .formulario__control {
+  border-color: v.$burdeos;
+}
+
+.formulario__error {
+  margin: 0;
+  color: v.$burdeos;
+  font-size: v.$fs-sm;
+  font-weight: bold;
+}
+
+.formulario__aceptacion {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: v.$sp-2;
+  align-items: start;
+}
+
+.formulario__casilla {
+  width: v.$sp-5;
+  height: v.$sp-5;
+}
+
+.formulario__aceptacion-error {
+  grid-column: 2;
+}
+
+.formulario__boton {
+  align-self: flex-start;
+  padding: v.$sp-3 v.$sp-6;
+  border: 0;
+  border-radius: v.$radio-medio;
+  background-color: v.$verde-carreras;
+  color: v.$crema;
+  font-family: v.$fuente-texto;
+  font-size: v.$fs-base;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color v.$transicion-rapida;
+}
+
+.formulario__boton:hover:not(:disabled) {
+  background-color: v.$burdeos;
+}
+
+.formulario__boton:disabled {
+  opacity: v.$opacidad-deshabilitado;
+  cursor: not-allowed;
+}
+
+.formulario__confirmacion {
+  margin-top: v.$sp-8;
+  padding: v.$sp-5;
+  border: v.$borde-fino solid v.$verde-carreras;
+  border-radius: v.$radio-medio;
+  background-color: v.$cromo;
+}
+
+.formulario__confirmacion-titulo {
+  color: v.$verde-carreras;
+}
+
+.formulario__confirmacion-texto {
+  margin-bottom: v.$sp-2;
+}

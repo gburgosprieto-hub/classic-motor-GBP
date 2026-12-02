@@ -58,6 +58,10 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
 
+## Formulario de inscripción
+
+El envío del formulario es una simulación educativa: no utiliza backend y no guarda los datos.
+
 ## Créditos de imágenes
 
 Las fotografías proceden de Wikimedia Commons y se han reducido a un ancho máximo de 800 px.

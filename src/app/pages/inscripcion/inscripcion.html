@@ -1,1 +1,412 @@
-<section class="inscripcion"><h1 class="inscripcion__titulo">Inscripción</h1></section>
+<section class="inscripcion" aria-labelledby="titulo-inscripcion">
+  <h1 class="inscripcion__titulo" id="titulo-inscripcion">Inscripción</h1>
+  <p class="inscripcion__introduccion">
+    Completa los datos del participante y del vehículo clásico.
+  </p>
+
+  <form class="formulario" [formGroup]="formulario" (ngSubmit)="enviar()">
+    <fieldset class="formulario__grupo" formGroupName="participante">
+      <legend class="formulario__leyenda">Datos del participante</legend>
+
+      <div class="formulario__rejilla">
+        <div
+          class="formulario__campo"
+          [class.formulario__campo--invalido]="
+            formulario.controls.participante.controls.nombre.touched &&
+            formulario.controls.participante.controls.nombre.invalid
+          "
+        >
+          <label class="formulario__etiqueta" for="nombre">Nombre</label>
+          <input
+            class="formulario__control"
+            id="nombre"
+            type="text"
+            formControlName="nombre"
+            aria-describedby="error-nombre"
+            [attr.aria-invalid]="
+              formulario.controls.participante.controls.nombre.touched &&
+              formulario.controls.participante.controls.nombre.invalid
+            "
+          />
+          @if (
+            formulario.controls.participante.controls.nombre.touched &&
+            formulario.controls.participante.controls.nombre.invalid
+          ) {
+            <p class="formulario__error" id="error-nombre">
+              Error: el nombre es obligatorio.
+            </p>
+          }
+        </div>
+
+        <div
+          class="formulario__campo"
+          [class.formulario__campo--invalido]="
+            formulario.controls.participante.controls.apellidos.touched &&
+            formulario.controls.participante.controls.apellidos.invalid
+          "
+        >
+          <label class="formulario__etiqueta" for="apellidos">Apellidos</label>
+          <input
+            class="formulario__control"
+            id="apellidos"
+            type="text"
+            formControlName="apellidos"
+            aria-describedby="error-apellidos"
+            [attr.aria-invalid]="
+              formulario.controls.participante.controls.apellidos.touched &&
+              formulario.controls.participante.controls.apellidos.invalid
+            "
+          />
+          @if (
+            formulario.controls.participante.controls.apellidos.touched &&
+            formulario.controls.participante.controls.apellidos.invalid
+          ) {
+            <p class="formulario__error" id="error-apellidos">
+              Error: los apellidos son obligatorios.
+            </p>
+          }
+        </div>
+
+        <div
+          class="formulario__campo"
+          [class.formulario__campo--invalido]="
+            formulario.controls.participante.controls.email.touched &&
+            formulario.controls.participante.controls.email.invalid
+          "
+        >
+          <label class="formulario__etiqueta" for="email">Correo electrónico</label>
+          <input
+            class="formulario__control"
+            id="email"
+            type="email"
+            formControlName="email"
+            aria-describedby="error-email"
+            [attr.aria-invalid]="
+              formulario.controls.participante.controls.email.touched &&
+              formulario.controls.participante.controls.email.invalid
+            "
+          />
+          @if (
+            formulario.controls.participante.controls.email.touched &&
+            formulario.controls.participante.controls.email.invalid
+          ) {
+            <p class="formulario__error" id="error-email">
+              @if (formulario.controls.participante.controls.email.hasError('required')) {
+                Error: el correo es obligatorio.
+              } @else {
+                Error: escribe un correo con un formato válido.
+              }
+            </p>
+          }
+        </div>
+
+        <div
+          class="formulario__campo"
+          [class.formulario__campo--invalido]="
+            formulario.controls.participante.controls.telefono.touched &&
+            formulario.controls.participante.controls.telefono.invalid
+          "
+        >
+          <label class="formulario__etiqueta" for="telefono">Teléfono</label>
+          <input
+            class="formulario__control"
+            id="telefono"
+            type="tel"
+            formControlName="telefono"
+            aria-describedby="error-telefono"
+            [attr.aria-invalid]="
+              formulario.controls.participante.controls.telefono.touched &&
+              formulario.controls.participante.controls.telefono.invalid
+            "
+          />
+          @if (
+            formulario.controls.participante.controls.telefono.touched &&
+            formulario.controls.participante.controls.telefono.invalid
+          ) {
+            <p class="formulario__error" id="error-telefono">
+              @if (
+                formulario.controls.participante.controls.telefono.hasError('required')
+              ) {
+                Error: el teléfono es obligatorio.
+              } @else {
+                Error: escribe un teléfono español de 9 dígitos.
+              }
+            </p>
+          }
+        </div>
+
+        <div
+          class="formulario__campo"
+          [class.formulario__campo--invalido]="
+            formulario.controls.participante.controls.dni.touched &&
+            formulario.controls.participante.controls.dni.invalid
+          "
+        >
+          <label class="formulario__etiqueta" for="dni">DNI</label>
+          <input
+            class="formulario__control"
+            id="dni"
+            type="text"
+            formControlName="dni"
+            aria-describedby="error-dni"
+            [attr.aria-invalid]="
+              formulario.controls.participante.controls.dni.touched &&
+              formulario.controls.participante.controls.dni.invalid
+            "
+          />
+          @if (
+            formulario.controls.participante.controls.dni.touched &&
+            formulario.controls.participante.controls.dni.invalid
+          ) {
+            <p class="formulario__error" id="error-dni">
+              Error: el DNI es obligatorio.
+            </p>
+          }
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset class="formulario__grupo" formGroupName="vehiculo">
+      <legend class="formulario__leyenda">Datos del vehículo</legend>
+
+      <div class="formulario__rejilla">
+        <div
+          class="formulario__campo"
+          [class.formulario__campo--invalido]="
+            formulario.controls.vehiculo.controls.marca.touched &&
+            formulario.controls.vehiculo.controls.marca.invalid
+          "
+        >
+          <label class="formulario__etiqueta" for="marca">Marca</label>
+          <input
+            class="formulario__control"
+            id="marca"
+            type="text"
+            formControlName="marca"
+            aria-describedby="error-marca"
+            [attr.aria-invalid]="
+              formulario.controls.vehiculo.controls.marca.touched &&
+              formulario.controls.vehiculo.controls.marca.invalid
+            "
+          />
+          @if (
+            formulario.controls.vehiculo.controls.marca.touched &&
+            formulario.controls.vehiculo.controls.marca.invalid
+          ) {
+            <p class="formulario__error" id="error-marca">
+              Error: la marca es obligatoria.
+            </p>
+          }
+        </div>
+
+        <div
+          class="formulario__campo"
+          [class.formulario__campo--invalido]="
+            formulario.controls.vehiculo.controls.modelo.touched &&
+            formulario.controls.vehiculo.controls.modelo.invalid
+          "
+        >
+          <label class="formulario__etiqueta" for="modelo">Modelo</label>
+          <input
+            class="formulario__control"
+            id="modelo"
+            type="text"
+            formControlName="modelo"
+            aria-describedby="error-modelo"
+            [attr.aria-invalid]="
+              formulario.controls.vehiculo.controls.modelo.touched &&
+              formulario.controls.vehiculo.controls.modelo.invalid
+            "
+          />
+          @if (
+            formulario.controls.vehiculo.controls.modelo.touched &&
+            formulario.controls.vehiculo.controls.modelo.invalid
+          ) {
+            <p class="formulario__error" id="error-modelo">
+              Error: el modelo es obligatorio.
+            </p>
+          }
+        </div>
+
+        <div
+          class="formulario__campo"
+          [class.formulario__campo--invalido]="
+            formulario.controls.vehiculo.controls.anio.touched &&
+            formulario.controls.vehiculo.controls.anio.invalid
+          "
+        >
+          <label class="formulario__etiqueta" for="anio">Año</label>
+          <input
+            class="formulario__control"
+            id="anio"
+            type="number"
+            formControlName="anio"
+            [min]="anioMinimo"
+            [max]="anioMaximo"
+            aria-describedby="error-anio"
+            [attr.aria-invalid]="
+              formulario.controls.vehiculo.controls.anio.touched &&
+              formulario.controls.vehiculo.controls.anio.invalid
+            "
+          />
+          @if (
+            formulario.controls.vehiculo.controls.anio.touched &&
+            formulario.controls.vehiculo.controls.anio.invalid
+          ) {
+            <p class="formulario__error" id="error-anio">
+              @if (formulario.controls.vehiculo.controls.anio.hasError('required')) {
+                Error: el año es obligatorio.
+              } @else {
+                Error: el año debe estar entre {{ anioMinimo }} y {{ anioMaximo }}.
+              }
+            </p>
+          }
+        </div>
+
+        <div
+          class="formulario__campo"
+          [class.formulario__campo--invalido]="
+            formulario.controls.vehiculo.controls.categoria.touched &&
+            formulario.controls.vehiculo.controls.categoria.invalid
+          "
+        >
+          <label class="formulario__etiqueta" for="categoria">Categoría</label>
+          <select
+            class="formulario__control"
+            id="categoria"
+            formControlName="categoria"
+            aria-describedby="error-categoria"
+            [attr.aria-invalid]="
+              formulario.controls.vehiculo.controls.categoria.touched &&
+              formulario.controls.vehiculo.controls.categoria.invalid
+            "
+          >
+            <option value="">Selecciona una categoría</option>
+            <option value="Pre-guerra">Pre-guerra</option>
+            <option value="Clásico">Clásico</option>
+            <option value="Sport">Sport</option>
+            <option value="Descapotable">Descapotable</option>
+          </select>
+          @if (
+            formulario.controls.vehiculo.controls.categoria.touched &&
+            formulario.controls.vehiculo.controls.categoria.invalid
+          ) {
+            <p class="formulario__error" id="error-categoria">
+              Error: selecciona una categoría.
+            </p>
+          }
+        </div>
+
+        <div
+          class="formulario__campo"
+          [class.formulario__campo--invalido]="
+            formulario.controls.vehiculo.controls.matricula.touched &&
+            formulario.controls.vehiculo.controls.matricula.invalid
+          "
+        >
+          <label class="formulario__etiqueta" for="matricula">Matrícula</label>
+          <input
+            class="formulario__control"
+            id="matricula"
+            type="text"
+            formControlName="matricula"
+            placeholder="M-1234-AB"
+            aria-describedby="error-matricula"
+            [attr.aria-invalid]="
+              formulario.controls.vehiculo.controls.matricula.touched &&
+              formulario.controls.vehiculo.controls.matricula.invalid
+            "
+          />
+          @if (
+            formulario.controls.vehiculo.controls.matricula.touched &&
+            formulario.controls.vehiculo.controls.matricula.invalid
+          ) {
+            <p class="formulario__error" id="error-matricula">
+              @if (
+                formulario.controls.vehiculo.controls.matricula.hasError('required')
+              ) {
+                Error: la matrícula es obligatoria.
+              } @else {
+                Error: utiliza entre 5 y 10 letras, números o guiones.
+              }
+            </p>
+          }
+        </div>
+
+        <div
+          class="formulario__campo"
+          [class.formulario__campo--invalido]="
+            formulario.controls.vehiculo.controls.potencia.touched &&
+            formulario.controls.vehiculo.controls.potencia.invalid
+          "
+        >
+          <label class="formulario__etiqueta" for="potencia">Potencia en CV</label>
+          <input
+            class="formulario__control"
+            id="potencia"
+            type="number"
+            formControlName="potencia"
+            aria-describedby="error-potencia"
+            [attr.aria-invalid]="
+              formulario.controls.vehiculo.controls.potencia.touched &&
+              formulario.controls.vehiculo.controls.potencia.invalid
+            "
+          />
+          @if (
+            formulario.controls.vehiculo.controls.potencia.touched &&
+            formulario.controls.vehiculo.controls.potencia.invalid
+          ) {
+            <p class="formulario__error" id="error-potencia">
+              Error: la potencia es obligatoria.
+            </p>
+          }
+        </div>
+      </div>
+    </fieldset>
+
+    <div
+      class="formulario__aceptacion"
+      [class.formulario__campo--invalido]="
+        formulario.controls.aceptarBases.touched &&
+        formulario.controls.aceptarBases.invalid
+      "
+    >
+      <input
+        class="formulario__casilla"
+        id="aceptar-bases"
+        type="checkbox"
+        formControlName="aceptarBases"
+        aria-describedby="error-bases"
+        [attr.aria-invalid]="
+          formulario.controls.aceptarBases.touched &&
+          formulario.controls.aceptarBases.invalid
+        "
+      />
+      <label class="formulario__etiqueta" for="aceptar-bases">
+        Acepto las bases del rally
+      </label>
+      @if (
+        formulario.controls.aceptarBases.touched &&
+        formulario.controls.aceptarBases.invalid
+      ) {
+        <p class="formulario__error formulario__aceptacion-error" id="error-bases">
+          Error: debes aceptar las bases para continuar.
+        </p>
+      }
+    </div>
+
+    <button class="formulario__boton" type="submit" [disabled]="formulario.invalid">
+      Enviar inscripción
+    </button>
+  </form>
+
+  @if (mensajeConfirmacion()) {
+    <section class="formulario__confirmacion" aria-live="polite">
+      <h2 class="formulario__confirmacion-titulo">Inscripción recibida</h2>
+      <p class="formulario__confirmacion-texto">{{ mensajeConfirmacion() }}</p>
+      <p class="formulario__confirmacion-texto">
+        Este envío es una simulación y no se ha guardado en un servidor.
+      </p>
+    </section>
+  }
+</section>
