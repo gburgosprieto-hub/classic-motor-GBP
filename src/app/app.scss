@@ -1,5 +1,13 @@
+
 @use '../styles/variables' as v;
 @use '../styles/mixins' as m;
+
+// Mantiene el footer abajo aunque haya poco contenido.
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
 
 .cabecera {
   padding: v.$sp-4;
@@ -12,6 +20,39 @@
   @include m.desde-escritorio {
     padding: v.$sp-6;
   }
+}
+
+.cabecera__contenedor {
+  max-width: v.$ancho-maximo;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: v.$sp-3;
+}
+
+.cabecera__marca {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: v.$crema;
+
+  &:hover {
+    color: v.$cromo;
+  }
+}
+
+.cabecera__titulo {
+  font-family: v.$fuente-titulos;
+  font-size: v.$fs-xl;
+  font-weight: bold;
+}
+
+.cabecera__subtitulo {
+  font-size: v.$fs-xs;
+  text-transform: uppercase;
+  color: v.$cromo;
 }
 
 .cabecera__boton {
@@ -31,7 +72,7 @@
   display: none;
   flex-direction: column;
   gap: v.$sp-2;
-  margin-top: v.$sp-4;
+  width: 100%;
 
   &--abierto {
     display: flex;
@@ -40,8 +81,9 @@
   @include m.desde-tablet {
     display: flex;
     flex-direction: row;
+    flex-wrap: wrap;
     justify-content: center;
-    margin-top: 0;
+    width: auto;
   }
 }
 
@@ -59,18 +101,28 @@
 }
 
 .contenido-principal {
+  flex: 1;
   width: 100%;
   max-width: v.$ancho-maximo;
   margin: 0 auto;
 }
 
 .pie {
-  padding: v.$sp-4;
+  padding: v.$sp-5;
   background-color: v.$carbon;
   color: v.$crema;
   text-align: center;
 }
 
-.pie__texto {
+.pie__titulo {
   margin: 0;
+  font-family: v.$fuente-titulos;
+  font-size: v.$fs-lg;
+  font-weight: bold;
+}
+
+.pie__texto {
+  margin: v.$sp-1 0 0;
+  color: v.$cromo;
+  font-size: v.$fs-sm;
 }

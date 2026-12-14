@@ -1,26 +1,34 @@
-<header class="cabecera">
-  <button
-    class="cabecera__boton"
-    type="button"
-    aria-controls="menu-principal"
-    [attr.aria-expanded]="menuAbierto()"
-    (click)="alternarMenu()"
-  >
-    Menú
-  </button>
 
-  <nav
-    class="cabecera__nav"
-    id="menu-principal"
-    aria-label="Navegación principal"
-    [class.cabecera__nav--abierto]="menuAbierto()"
-  >
-    <a class="cabecera__enlace" routerLink="/inicio" routerLinkActive="cabecera__enlace--activo">Inicio</a>
-    <a class="cabecera__enlace" routerLink="/catalogo" routerLinkActive="cabecera__enlace--activo">Catálogo</a>
-    <a class="cabecera__enlace" routerLink="/itinerario" routerLinkActive="cabecera__enlace--activo">Itinerario</a>
-    <a class="cabecera__enlace" routerLink="/inscripcion" routerLinkActive="cabecera__enlace--activo">Inscripción</a>
-    <a class="cabecera__enlace" routerLink="/guia-estilo" routerLinkActive="cabecera__enlace--activo">Guía de estilo</a>
-  </nav>
+<header class="cabecera">
+  <div class="cabecera__contenedor">
+    <a class="cabecera__marca" routerLink="/inicio">
+      <span class="cabecera__titulo">Classic Motor</span>
+      <span class="cabecera__subtitulo">Rally histórico</span>
+    </a>
+
+    <button
+      class="cabecera__boton"
+      type="button"
+      aria-controls="menu-principal"
+      [attr.aria-expanded]="menuAbierto()"
+      (click)="alternarMenu()"
+    >
+      Menú
+    </button>
+
+    <nav
+      class="cabecera__nav"
+      id="menu-principal"
+      aria-label="Navegación principal"
+      [class.cabecera__nav--abierto]="menuAbierto()"
+    >
+      <a class="cabecera__enlace" routerLink="/inicio" routerLinkActive="cabecera__enlace--activo" (click)="menuAbierto.set(false)">Inicio</a>
+      <a class="cabecera__enlace" routerLink="/catalogo" routerLinkActive="cabecera__enlace--activo" (click)="menuAbierto.set(false)">Catálogo</a>
+      <a class="cabecera__enlace" routerLink="/itinerario" routerLinkActive="cabecera__enlace--activo" (click)="menuAbierto.set(false)">Itinerario</a>
+      <a class="cabecera__enlace" routerLink="/inscripcion" routerLinkActive="cabecera__enlace--activo" (click)="menuAbierto.set(false)">Inscripción</a>
+      <a class="cabecera__enlace" routerLink="/guia-estilo" routerLinkActive="cabecera__enlace--activo" (click)="menuAbierto.set(false)">Guía de estilo</a>
+    </nav>
+  </div>
 </header>
 
 <main class="contenido-principal">
@@ -28,5 +36,6 @@
 </main>
 
 <footer class="pie">
-  <p class="pie__texto">Rally Classic Motor Club 2</p>
+  <p class="pie__titulo">Rally Classic Motor Club</p>
+  <p class="pie__texto">18 de abril de 2027 · Torrelaguna, Madrid</p>
 </footer>
