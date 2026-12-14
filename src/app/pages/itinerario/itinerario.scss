@@ -239,9 +239,9 @@
 }
 
 .itinerario__mapa {
+  display: block;
   width: 100%;
-  height: v.$alto-mapa;
-  border: 0;
+  height: auto;
   border-radius: v.$radio-medio;
   box-shadow: v.$sombra-media;
 }
