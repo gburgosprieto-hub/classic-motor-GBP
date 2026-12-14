@@ -34,11 +34,16 @@
   </div>
 </section>
 
+
 <section class="inicio__seccion" aria-labelledby="titulo-destacados">
-  <h2 class="inicio__subtitulo" id="titulo-destacados">Vehículos destacados</h2>
+  <h2 class="inicio__subtitulo" id="titulo-destacados">
+    Vehículos destacados
+  </h2>
 
   @if (destacados().length === 0) {
-    <p class="inicio__mensaje">Cargando vehículos destacados...</p>
+    <p class="inicio__mensaje">
+      Cargando vehículos destacados...
+    </p>
   } @else {
     <div class="inicio__destacados">
       @for (vehiculo of destacados(); track vehiculo.id) {
@@ -47,8 +52,15 @@
         </article>
       }
     </div>
+
+    <div class="inicio__acciones">
+      <a class="inicio__boton" routerLink="/catalogo">
+        Ver todos los vehículos
+      </a>
+    </div>
   }
 </section>
+
 
 <section class="inicio__seccion" aria-labelledby="titulo-localizacion">
   <h2 class="inicio__subtitulo" id="titulo-localizacion">Dónde nos vemos</h2>
