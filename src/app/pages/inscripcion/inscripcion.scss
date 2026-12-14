@@ -36,9 +36,12 @@
 
 .formulario__grupo {
   margin: 0;
-  padding: v.$sp-5;
-  border: v.$borde-fino solid v.$cromo;
+  padding: v.$sp-6;
+  min-width: 0;
+  border: v.$borde-fino solid v.$cuero;
   border-radius: v.$radio-medio;
+  background-color: v.$crema;
+  box-shadow: v.$sombra-suave;
 }
 
 .formulario__leyenda {
@@ -80,7 +83,7 @@
 .formulario__control {
   width: 100%;
   padding: v.$sp-3;
-  border: v.$borde-fino solid v.$cromo;
+  border: v.$borde-fino solid v.$cuero;
   border-radius: v.$radio-pequeno;
   background-color: v.$crema;
   color: v.$carbon;

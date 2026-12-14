@@ -1,3 +1,4 @@
+
 <section class="inscripcion" aria-labelledby="titulo-inscripcion">
   <h1 class="inscripcion__titulo" id="titulo-inscripcion">Inscripción</h1>
   <p class="inscripcion__introduccion">
@@ -22,6 +23,7 @@
             id="nombre"
             type="text"
             formControlName="nombre"
+            placeholder="Ej. Juan"
             aria-describedby="error-nombre"
             [attr.aria-invalid]="
               formulario.controls.participante.controls.nombre.touched &&
@@ -51,6 +53,7 @@
             id="apellidos"
             type="text"
             formControlName="apellidos"
+            placeholder="Ej. García López"
             aria-describedby="error-apellidos"
             [attr.aria-invalid]="
               formulario.controls.participante.controls.apellidos.touched &&
@@ -80,6 +83,7 @@
             id="email"
             type="email"
             formControlName="email"
+            placeholder="juan@example.com"
             aria-describedby="error-email"
             [attr.aria-invalid]="
               formulario.controls.participante.controls.email.touched &&
@@ -113,6 +117,7 @@
             id="telefono"
             type="tel"
             formControlName="telefono"
+            placeholder="600123456"
             aria-describedby="error-telefono"
             [attr.aria-invalid]="
               formulario.controls.participante.controls.telefono.touched &&
@@ -148,6 +153,7 @@
             id="dni"
             type="text"
             formControlName="dni"
+            placeholder="12345678Z"
             aria-describedby="error-dni"
             [attr.aria-invalid]="
               formulario.controls.participante.controls.dni.touched &&
@@ -159,7 +165,11 @@
             formulario.controls.participante.controls.dni.invalid
           ) {
             <p class="formulario__error" id="error-dni">
-              Error: el DNI es obligatorio.
+              @if (formulario.controls.participante.controls.dni.hasError('required')) {
+                Error: el DNI es obligatorio.
+              } @else {
+                Error: introduce un DNI de 8 números y una letra.
+              }
             </p>
           }
         </div>
@@ -183,6 +193,7 @@
             id="marca"
             type="text"
             formControlName="marca"
+            placeholder="Ej. Porsche"
             aria-describedby="error-marca"
             [attr.aria-invalid]="
               formulario.controls.vehiculo.controls.marca.touched &&
@@ -212,6 +223,7 @@
             id="modelo"
             type="text"
             formControlName="modelo"
+            placeholder="Ej. 911"
             aria-describedby="error-modelo"
             [attr.aria-invalid]="
               formulario.controls.vehiculo.controls.modelo.touched &&
@@ -241,6 +253,7 @@
             id="anio"
             type="number"
             formControlName="anio"
+            placeholder="Ej. 1965"
             [min]="anioMinimo"
             [max]="anioMaximo"
             aria-describedby="error-anio"
@@ -346,6 +359,8 @@
             id="potencia"
             type="number"
             formControlName="potencia"
+            placeholder="Ej. 130"
+            min="1"
             aria-describedby="error-potencia"
             [attr.aria-invalid]="
               formulario.controls.vehiculo.controls.potencia.touched &&
@@ -357,7 +372,13 @@
             formulario.controls.vehiculo.controls.potencia.invalid
           ) {
             <p class="formulario__error" id="error-potencia">
-              Error: la potencia es obligatoria.
+              @if (
+                formulario.controls.vehiculo.controls.potencia.hasError('required')
+              ) {
+                Error: la potencia es obligatoria.
+              } @else {
+                Error: introduce una potencia de al menos 1 CV.
+              }
             </p>
           }
         </div>
@@ -402,11 +423,8 @@
 
   @if (mensajeConfirmacion()) {
     <section class="formulario__confirmacion" aria-live="polite">
-      <h2 class="formulario__confirmacion-titulo">Inscripción recibida</h2>
+      <h2 class="formulario__confirmacion-titulo">Formulario completado</h2>
       <p class="formulario__confirmacion-texto">{{ mensajeConfirmacion() }}</p>
-      <p class="formulario__confirmacion-texto">
-        Este envío es una simulación y no se ha guardado en un servidor.
-      </p>
     </section>
   }
 </section>
