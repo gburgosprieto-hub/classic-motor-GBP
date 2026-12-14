@@ -21,7 +21,7 @@
     "titulo": "Control de paso",
     "lugar": "Puerto de Canencia",
     "descripcion": "Primera parada de control y reagrupamiento de la caravana.",
-    "distanciaKm": 42
+    "distanciaKm": 32.6
   },
   {
     "id": 4,
@@ -29,7 +29,7 @@
     "titulo": "Exposición y almuerzo",
     "lugar": "Miraflores de la Sierra",
     "descripcion": "Exposición de los coches y descanso de los participantes.",
-    "distanciaKm": 28
+    "distanciaKm": 8.3
   },
   {
     "id": 5,
@@ -37,6 +37,6 @@
     "titulo": "Llegada y entrega de premios",
     "lugar": "Plaza Mayor de Torrelaguna",
     "descripcion": "Llegada final, agradecimientos y entrega de reconocimientos.",
-    "distanciaKm": 48
+    "distanciaKm": 25.3
   }
 ]
