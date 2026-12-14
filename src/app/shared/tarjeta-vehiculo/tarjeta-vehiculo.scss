@@ -1,6 +1,9 @@
+
 @use '../../../styles/variables' as v;
 
 .tarjeta-vehiculo {
+  display: flex;
+  flex-direction: column;
   height: 100%;
   overflow: hidden;
   border-radius: v.$radio-medio;
@@ -16,6 +19,9 @@
 }
 
 .tarjeta-vehiculo__contenido {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
   padding: v.$sp-5;
 }
 
@@ -29,7 +35,7 @@
 }
 
 .tarjeta-vehiculo__enlace {
-  display: inline-block;
-  margin-top: v.$sp-4;
+  margin-top: auto;
+  padding-top: v.$sp-4;
   font-weight: bold;
 }
