@@ -1,25 +1,56 @@
+
 <div class="itinerario">
   <section class="itinerario__introduccion" aria-labelledby="titulo-itinerario">
-    <p class="itinerario__edicion">Programa oficial</p>
-    <h1 class="itinerario__titulo" id="titulo-itinerario">Itinerario del rally</h1>
-    <p class="itinerario__texto">
-      Consulta los horarios y los lugares principales de la jornada.
-    </p>
+    <div class="itinerario__banner">
+      <div class="itinerario__presentacion">
+        <p class="itinerario__edicion">Programa oficial</p>
+
+        <h1 class="itinerario__titulo" id="titulo-itinerario">
+          Itinerario del rally
+        </h1>
+
+        <p class="itinerario__texto">
+          Una jornada de motor clásico por las carreteras de la Sierra de Madrid.
+        </p>
+
+        <p class="itinerario__fecha">
+          18 de abril de 2027
+        </p>
+      </div>
+
+      <img
+        class="itinerario__imagen"
+        src="img/porsche-911.jpg"
+        alt="Porsche 911 clásico participante en una concentración"
+      />
+    </div>
 
     <div class="itinerario__resumen" aria-live="polite">
       <article class="itinerario__dato">
         <h2 class="itinerario__dato-titulo">Etapas</h2>
         <p class="itinerario__dato-valor">{{ totalEtapas() }}</p>
       </article>
+
       <article class="itinerario__dato">
         <h2 class="itinerario__dato-titulo">Distancia total</h2>
         <p class="itinerario__dato-valor">{{ kmTotales() }} km</p>
+      </article>
+
+      <article class="itinerario__dato">
+        <h2 class="itinerario__dato-titulo">Duración</h2>
+        <p class="itinerario__dato-valor">9 horas</p>
       </article>
     </div>
   </section>
 
   <section class="itinerario__seccion" aria-labelledby="titulo-cronograma">
-    <h2 class="itinerario__subtitulo" id="titulo-cronograma">Cronograma de la jornada</h2>
+    <h2 class="itinerario__subtitulo" id="titulo-cronograma">
+      Cronograma de la jornada
+    </h2>
+
+    <p class="itinerario__texto">
+      Consulta los horarios y las actividades programadas durante el evento.
+    </p>
 
     @if (etapas().length === 0) {
       <p class="itinerario__mensaje">Cargando el programa...</p>
@@ -37,13 +68,29 @@
             >
               {{ etapa.id }}
             </span>
+
             <article class="itinerario__contenido">
               <time class="itinerario__hora" [attr.datetime]="etapa.hora">
                 {{ etapa.hora }} h
               </time>
-              <h3 class="itinerario__etapa-titulo">{{ etapa.titulo }}</h3>
-              <p class="itinerario__lugar">{{ etapa.lugar }}</p>
-              <p class="itinerario__descripcion">{{ etapa.descripcion }}</p>
+
+              <h3 class="itinerario__etapa-titulo">
+                {{ etapa.titulo }}
+              </h3>
+
+              <p class="itinerario__lugar">
+                {{ etapa.lugar }}
+              </p>
+
+              <p class="itinerario__descripcion">
+                {{ etapa.descripcion }}
+              </p>
+
+              @if (etapa.distanciaKm > 0) {
+                <p class="itinerario__distancia">
+                  Distancia de la etapa: {{ etapa.distanciaKm }} km
+                </p>
+              }
             </article>
           </li>
         }
@@ -52,24 +99,35 @@
   </section>
 
   <section class="itinerario__seccion" aria-labelledby="titulo-mapa">
-    <h2 class="itinerario__subtitulo" id="titulo-mapa">Mapa de las etapas</h2>
+    <h2 class="itinerario__subtitulo" id="titulo-mapa">
+      Mapa de las etapas
+    </h2>
+
+    <p class="itinerario__texto">
+      El recorrido comienza en Torrelaguna, pasa por el Puerto de Canencia
+      y Miraflores de la Sierra, y finaliza en el punto de partida.
+    </p>
 
     <div class="itinerario__ruta">
       <iframe
         class="itinerario__mapa"
-        title="Mapa de las etapas entre Torrelaguna, Canencia y Miraflores de la Sierra"
+        title="Mapa de la zona del rally entre Torrelaguna, Canencia y Miraflores de la Sierra"
         src="https://www.openstreetmap.org/export/embed.html?bbox=-3.85%2C40.75%2C-3.45%2C40.95&amp;layer=mapnik&amp;marker=40.82770%2C-3.53816"
         loading="lazy"
       ></iframe>
 
       <div class="itinerario__leyenda">
-        <h3 class="itinerario__leyenda-titulo">Leyenda de etapas</h3>
+        <h3 class="itinerario__leyenda-titulo">
+          Recorrido del rally
+        </h3>
+
         <ol class="itinerario__leyenda-lista">
           @for (etapa of etapas(); track etapa.id) {
             <li class="itinerario__leyenda-etapa">
               <strong class="itinerario__leyenda-nombre">
                 {{ etapa.lugar }}
               </strong>
+
               <span class="itinerario__leyenda-dato">
                 {{ etapa.distanciaKm }} km · {{ etapa.hora }} h
               </span>

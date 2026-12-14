@@ -1,3 +1,4 @@
+
 @use '../../../styles/variables' as v;
 @use '../../../styles/mixins' as m;
 
@@ -18,6 +19,24 @@
   }
 }
 
+// Banner de presentación.
+
+.itinerario__banner {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: v.$sp-6;
+  padding: v.$sp-6;
+  background-color: v.$verde-carreras;
+  color: v.$crema;
+  border-radius: v.$radio-medio;
+
+  @include m.desde-tablet {
+    grid-template-columns: repeat(2, 1fr);
+    padding: v.$sp-8;
+  }
+}
+
 .itinerario__introduccion,
 .itinerario__seccion {
   margin-bottom: v.$sp-8;
@@ -25,52 +44,76 @@
 
 .itinerario__edicion {
   margin-bottom: v.$sp-2;
-  color: v.$burdeos;
+  color: v.$cromo;
   font-weight: bold;
   text-transform: uppercase;
 }
 
-.itinerario__titulo,
-.itinerario__subtitulo {
-  color: v.$verde-carreras;
-}
-
 .itinerario__titulo {
   margin-bottom: v.$sp-3;
+  color: v.$crema;
   font-size: v.$fs-xxxl;
+}
+
+.itinerario__subtitulo {
+  color: v.$verde-carreras;
 }
 
 .itinerario__texto {
   margin-bottom: v.$sp-6;
 }
 
+.itinerario__fecha {
+  font-weight: bold;
+}
+
+.itinerario__imagen {
+  display: block;
+  width: 100%;
+  height: v.$alto-imagen-banner;
+  object-fit: cover;
+  border-radius: v.$radio-medio;
+}
+
+// Datos principales del recorrido.
+
 .itinerario__resumen {
   display: grid;
   grid-template-columns: 1fr;
   gap: v.$sp-4;
+  margin-top: v.$sp-6;
 
-  @include m.desde-movil {
-    grid-template-columns: repeat(2, 1fr);
+  @include m.desde-tablet {
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
 .itinerario__dato {
-  padding: v.$sp-5;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: v.$sp-2;
+  padding: v.$sp-6;
   border-radius: v.$radio-medio;
-  background-color: v.$cromo;
+  background-color: v.$verde-carreras;
+  color: v.$crema;
   text-align: center;
 }
 
-.itinerario__dato-titulo,
-.itinerario__dato-valor {
+.itinerario__dato-titulo {
   margin: 0;
+  color: v.$cromo;
+  font-size: v.$fs-base;
+  text-transform: uppercase;
 }
 
 .itinerario__dato-valor {
-  color: v.$burdeos;
-  font-size: v.$fs-xxl;
+  margin: 0;
+  color: v.$crema;
+  font-size: v.$fs-xxxl;
   font-weight: bold;
 }
+
+// Cronograma de las etapas.
 
 .itinerario__cronograma {
   position: relative;
@@ -142,20 +185,27 @@
 }
 
 .itinerario__contenido {
-  padding: v.$sp-5;
+  padding: v.$sp-6;
   border-radius: v.$radio-medio;
+  border-left: v.$sp-1 solid v.$verde-carreras;
   background-color: v.$crema;
-  box-shadow: v.$sombra-suave;
+  box-shadow: v.$sombra-media;
 }
 
 .itinerario__hora {
-  color: v.$burdeos;
+  display: inline-block;
+  padding: v.$sp-1 v.$sp-3;
+  border-radius: v.$radio-pequeno;
+  background-color: v.$burdeos;
+  color: v.$crema;
   font-size: v.$fs-lg;
   font-weight: bold;
 }
 
 .itinerario__etapa-titulo {
-  margin: v.$sp-2 0;
+  margin: v.$sp-3 0;
+  color: v.$verde-carreras;
+  font-size: v.$fs-xl;
 }
 
 .itinerario__lugar {
@@ -168,13 +218,22 @@
   margin: 0;
 }
 
+.itinerario__distancia {
+  margin-top: v.$sp-3;
+  color: v.$burdeos;
+  font-weight: bold;
+  font-size: v.$fs-sm;
+}
+
+// Mapa y leyenda.
+
 .itinerario__ruta {
   display: grid;
   grid-template-columns: 1fr;
   gap: v.$sp-6;
 
   @include m.desde-tablet {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 2fr 1fr;
     align-items: start;
   }
 }
@@ -184,13 +243,17 @@
   height: v.$alto-mapa;
   border: 0;
   border-radius: v.$radio-medio;
-  box-shadow: v.$sombra-suave;
+  box-shadow: v.$sombra-media;
 }
 
 .itinerario__leyenda {
-  padding: v.$sp-5;
+  padding: v.$sp-6;
   border-radius: v.$radio-medio;
   background-color: v.$cromo;
+}
+
+.itinerario__leyenda-titulo {
+  color: v.$verde-carreras;
 }
 
 .itinerario__leyenda-lista {
